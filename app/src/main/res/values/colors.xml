@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+// added for splash
+    <color name="rsa_primary_dark">#0F172A</color>
+    <color name="rsa_primary">#1E293B</color>
+    <color name="rsa_accent">#F59E0B</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="error_red">#EF4444</color>
+
 </resources>
