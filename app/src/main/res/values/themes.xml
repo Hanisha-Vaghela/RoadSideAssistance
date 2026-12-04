@@ -6,4 +6,17 @@
     </style>
 
     <style name="Theme.RoadSideAssistance" parent="Base.Theme.RoadSideAssistance" />
+
+    <!-- Shared style for all Sign Up and login TextInputLayouts -->
+    <style name="RsaInputStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">14dp</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="errorEnabled">true</item>
+        <item name="errorTextColor">@color/error_red</item>
+        <item name="hintTextColor">@color/rsa_accent</item>
+    </style>
 </resources>

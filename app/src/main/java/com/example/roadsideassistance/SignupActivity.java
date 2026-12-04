@@ -18,15 +18,14 @@ import java.util.regex.Pattern;
 
 public class SignupActivity extends AppCompatActivity {
 
+    // 1. Declare UI variables (private = accessible only inside this file)
     private TextInputLayout tilName, tilEmail, tilPhone, tilPassword, tilConfirmPassword;
     private TextInputEditText etName, etEmail, etPhone, etPassword, etConfirmPassword;
     private MaterialButton btnSignup;
     private TextView tvLoginLink;
 
-    // Indian 10-digit mobile number starting with 6, 7, 8, or 9
+    // 2. Rules (Regex Patterns) for Phone and Password
     private static final Pattern PHONE_PATTERN = Pattern.compile("^[6-9]\\d{9}$");
-
-    // Password: Min 8 chars, at least 1 uppercase, 1 lowercase, 1 digit, 1 special char, no spaces
     private static final Pattern PASSWORD_PATTERN = Pattern.compile(
             "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!._-])(?=\\S+$).{8,}$"
     );
@@ -36,25 +35,35 @@ public class SignupActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
 
+        // Safely hide the top bar if it exists
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
 
+        // Connect XML views to Java variables
         initViews();
-        setupRealTimeErrorClearing();
 
+        // Remove red errors automatically when user starts typing
+        clearErrorsOnTyping();
+
+        // Sign Up button click
         btnSignup.setOnClickListener(v -> {
             if (validateAllFields()) {
-                performSignup();
+                // All inputs are valid -> Move to MainActivity
+                String name = etName.getText().toString().trim();
+                Toast.makeText(this, "Welcome, " + name + "!", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(SignupActivity.this, MainActivity.class);
+                startActivity(intent);
+                finish(); // Close SignupActivity so user cannot go back to it
             }
         });
 
-        tvLoginLink.setOnClickListener(v -> {
-            // Navigate to LoginActivity if created, or finish()
-            finish();
-        });
+        // "Log In" text click
+        tvLoginLink.setOnClickListener(v -> finish());
     }
 
+    // Links every XML ID to its Java variable
     private void initViews() {
         tilName = findViewById(R.id.til_name);
         tilEmail = findViewById(R.id.til_email);
@@ -72,71 +81,91 @@ public class SignupActivity extends AppCompatActivity {
         tvLoginLink = findViewById(R.id.tv_login_link);
     }
 
+    // Runs all 5 validations together so every invalid box shows its error
+    private boolean validateAllFields() {
+        boolean nameOk = validateName();
+        boolean emailOk = validateEmail();
+        boolean phoneOk = validatePhone();
+        boolean passwordOk = validatePassword();
+        boolean confirmOk = validateConfirmPassword();
+
+        return nameOk && emailOk && phoneOk && passwordOk && confirmOk;
+    }
+
+    // Rule 1: Name must not be empty and at least 3 letters
     private boolean validateName() {
-        String name = getText(etName);
+        String name = etName.getText().toString().trim();
+
         if (name.isEmpty()) {
             tilName.setError("Full name is required");
             return false;
-        } else if (name.length() < 3) {
+        }
+        if (name.length() < 3) {
             tilName.setError("Name must be at least 3 characters");
             return false;
-        } else if (!name.matches("^[a-zA-Z\\s]+$")) {
-            tilName.setError("Name can only contain letters and spaces");
-            return false;
         }
-        tilName.setError(null);
+        tilName.setError(null); // Clear error
         return true;
     }
 
+    // Rule 2: Email must match standard email format (example@gmail.com)
     private boolean validateEmail() {
-        String email = getText(etEmail);
+        String email = etEmail.getText().toString().trim();
+
         if (email.isEmpty()) {
-            tilEmail.setError("Email address is required");
+            tilEmail.setError("Email is required");
             return false;
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            tilEmail.setError("Enter a valid email address");
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            tilEmail.setError("Enter a valid email");
             return false;
         }
         tilEmail.setError(null);
         return true;
     }
 
+    // Rule 3: Phone must be 10 digits starting with 6, 7, 8, or 9
     private boolean validatePhone() {
-        String phone = getText(etPhone);
+        String phone = etPhone.getText().toString().trim();
+
         if (phone.isEmpty()) {
             tilPhone.setError("Mobile number is required");
             return false;
-        } else if (!PHONE_PATTERN.matcher(phone).matches()) {
-            tilPhone.setError("Enter a valid 10-digit mobile number");
+        }
+        if (!PHONE_PATTERN.matcher(phone).matches()) {
+            tilPhone.setError("Enter a valid 10-digit number");
             return false;
         }
         tilPhone.setError(null);
         return true;
     }
 
+    // Rule 4: Strong password check
     private boolean validatePassword() {
-        String password = getText(etPassword);
+        String password = etPassword.getText().toString().trim();
+
         if (password.isEmpty()) {
             tilPassword.setError("Password is required");
             return false;
-        } else if (password.length() < 8) {
-            tilPassword.setError("Password must be at least 8 characters");
-            return false;
-        } else if (!PASSWORD_PATTERN.matcher(password).matches()) {
-            tilPassword.setError("Include uppercase, lowercase, number & special character (@#$%^&+=!)");
+        }
+        if (!PASSWORD_PATTERN.matcher(password).matches()) {
+            tilPassword.setError("Use 8+ chars with uppercase, lowercase, number & symbol");
             return false;
         }
         tilPassword.setError(null);
         return true;
     }
 
+    // Rule 5: Confirm Password must match Password
     private boolean validateConfirmPassword() {
-        String password = getText(etPassword);
-        String confirmPassword = getText(etConfirmPassword);
-        if (confirmPassword.isEmpty()) {
+        String password = etPassword.getText().toString().trim();
+        String confirm = etConfirmPassword.getText().toString().trim();
+
+        if (confirm.isEmpty()) {
             tilConfirmPassword.setError("Please confirm your password");
             return false;
-        } else if (!confirmPassword.equals(password)) {
+        }
+        if (!confirm.equals(password)) {
             tilConfirmPassword.setError("Passwords do not match");
             return false;
         }
@@ -144,53 +173,24 @@ public class SignupActivity extends AppCompatActivity {
         return true;
     }
 
-    private boolean validateAllFields() {
-        // Run all checks so every invalid field displays its error simultaneously
-        boolean isNameValid = validateName();
-        boolean isEmailValid = validateEmail();
-        boolean isPhoneValid = validatePhone();
-        boolean isPasswordValid = validatePassword();
-        boolean isConfirmValid = validateConfirmPassword();
-
-        return isNameValid && isEmailValid && isPhoneValid && isPasswordValid && isConfirmValid;
+    // Clears red error text the moment the user types in any field
+    private void clearErrorsOnTyping() {
+        addClearListener(etName, tilName);
+        addClearListener(etEmail, tilEmail);
+        addClearListener(etPhone, tilPhone);
+        addClearListener(etPassword, tilPassword);
+        addClearListener(etConfirmPassword, tilConfirmPassword);
     }
 
-    private void performSignup() {
-        String fullName = getText(etName);
-        String email = getText(etEmail);
-        String fullPhone = "+91" + getText(etPhone);
-
-        // TODO: Connect FirebaseAuth or your REST API here
-        Toast.makeText(this, "Account created for " + fullName, Toast.LENGTH_SHORT).show();
-
-        Intent intent = new Intent(SignupActivity.this, MainActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
-    }
-
-    private String getText(TextInputEditText editText) {
-        return editText.getText() != null ? editText.getText().toString().trim() : "";
-    }
-
-    private void setupRealTimeErrorClearing() {
-        clearErrorOnType(etName, tilName);
-        clearErrorOnType(etEmail, tilEmail);
-        clearErrorOnType(etPhone, tilPhone);
-        clearErrorOnType(etPassword, tilPassword);
-        clearErrorOnType(etConfirmPassword, tilConfirmPassword);
-    }
-
-    private void clearErrorOnType(TextInputEditText editText, TextInputLayout layout) {
+    //userexpirence
+    private void addClearListener(TextInputEditText editText, TextInputLayout layout) {
         editText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (layout.getError() != null) {
-                    layout.setError(null);
-                }
+                layout.setError(null); // Hide error while user types
             }
 
             @Override
