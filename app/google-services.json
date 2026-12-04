@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "786232216145",
-    "project_id": "roadsideassistance-60c36",
-    "storage_bucket": "roadsideassistance-60c36.firebasestorage.app"
+    "project_number": "761591801815",
+    "project_id": "roadsideassistance-57806",
+    "storage_bucket": "roadsideassistance-57806.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:786232216145:android:916d27e68347bda275c670",
+        "mobilesdk_app_id": "1:761591801815:android:e3be87de3940708b6e4d92",
         "android_client_info": {
           "package_name": "com.example.roadsideassistance"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB2V17MW4ynoQxsY2QF8s8K1UP9VXy7DsQ"
+          "current_key": "AIzaSyB4oYMGtGRdtTMCwjkSj1i2ZkJeHnb7aMc"
         }
       ],
       "services": {

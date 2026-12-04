@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.util.Patterns;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -13,7 +14,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 public class SignupActivity extends AppCompatActivity {
@@ -27,7 +32,7 @@ public class SignupActivity extends AppCompatActivity {
     // 2. Rules (Regex Patterns) for Phone and Password
     private static final Pattern PHONE_PATTERN = Pattern.compile("^[6-9]\\d{9}$");
     private static final Pattern PASSWORD_PATTERN = Pattern.compile(
-            "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!._-])(?=\\S+$).{8,}$"
+            "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!._-])(?=\\S+$).{4,}$"
     );
 
     @Override
@@ -49,18 +54,53 @@ public class SignupActivity extends AppCompatActivity {
         // Sign Up button click
         btnSignup.setOnClickListener(v -> {
             if (validateAllFields()) {
-                // All inputs are valid -> Move to MainActivity
-                String name = etName.getText().toString().trim();
-                Toast.makeText(this, "Welcome, " + name + "!", Toast.LENGTH_SHORT).show();
-
-                Intent intent = new Intent(SignupActivity.this, MainActivity.class);
-                startActivity(intent);
-                finish(); // Close SignupActivity so user cannot go back to it
+                registerUser();
             }
         });
 
         // "Log In" text click
-        tvLoginLink.setOnClickListener(v -> finish());
+        tvLoginLink.setOnClickListener(v -> {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+        });
+    }
+
+    // Creates the account in Firebase and saves name + phone in Firestore
+    private void registerUser() {
+        String name = etName.getText().toString().trim();
+        String email = etEmail.getText().toString().trim();
+        String phone = etPhone.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
+
+        btnSignup.setEnabled(false);
+
+        FirebaseAuth.getInstance().createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    btnSignup.setEnabled(true);
+                    if (!task.isSuccessful()) {
+                        Toast.makeText(this, "Signup failed: " + task.getException().getMessage(),
+                                Toast.LENGTH_LONG).show();
+                        return;
+                    }
+
+                    Map<String, Object> user = new HashMap<>();
+                    user.put("name", name);
+                    user.put("email", email);
+                    user.put("phone", phone);
+
+                    FirebaseFirestore.getInstance()
+                            .collection("users")
+                            .document(task.getResult().getUser().getUid())
+                            .set(user)
+                            .addOnFailureListener(e ->
+                                    Log.e("Signup", "Could not save profile", e));
+
+                    Toast.makeText(this, "Welcome, " + name + "!", Toast.LENGTH_SHORT).show();
+
+                    Intent intent = new Intent(this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                });
     }
 
     // Links every XML ID to its Java variable

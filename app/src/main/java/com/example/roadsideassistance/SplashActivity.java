@@ -12,6 +12,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 public class SplashActivity extends AppCompatActivity {
 
     private static final int SPLASH_DURATION = 2500; // 2.5 seconds
@@ -46,8 +48,10 @@ public class SplashActivity extends AppCompatActivity {
 
         // Navigate to MainActivity after delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // Replace MainActivity.class with LoginActivity.class if authentication comes first
-            Intent intent = new Intent(SplashActivity.this, SignupActivity.class);
+            // Logged-in users go to MainActivity, others go to LoginActivity
+            Class<?> next = FirebaseAuth.getInstance().getCurrentUser() != null
+                    ? MainActivity.class : LoginActivity.class;
+            Intent intent = new Intent(SplashActivity.this, next);
             startActivity(intent);
 
             // Smooth crossfade transition between activities
