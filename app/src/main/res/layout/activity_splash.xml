@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/rsa_primary_dark"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:paddingTop="24dp"
+    android:paddingBottom="24dp">
 
     <!-- Top Flexible Spacer to push the branding to the vertical center -->
     <View
@@ -14,38 +14,58 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Center Branding Container -->
+    <!-- Center Branding Container (clipChildren=false lets the car drive past the edges) -->
     <LinearLayout
         android:id="@+id/branding_container"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
         android:gravity="center"
         android:orientation="vertical">
 
-        <!-- App Logo Badge -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="110dp"
-            android:layout_height="110dp"
-            app:cardBackgroundColor="@color/rsa_accent"
-            app:cardCornerRadius="28dp"
-            app:cardElevation="8dp">
+        <!-- Splash scene: still background, road and the car that drives across -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:clipChildren="false">
 
             <ImageView
-                android:id="@+id/iv_logo"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:layout_gravity="center"
-                android:contentDescription="App Logo"
-                android:src="@android:drawable/ic_menu_directions"
-                app:tint="@color/rsa_primary_dark" />
-        </androidx.cardview.widget.CardView>
+                android:layout_width="240dp"
+                android:layout_height="180dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="Roadside assistance"
+                android:src="@drawable/ic_splash_scene" />
+
+            <!-- Road, full screen width -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:layout_marginTop="144dp"
+                android:background="#334155" />
+
+            <!-- Road dashes -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="146.5dp"
+                android:background="@drawable/road_dashes" />
+
+            <!-- The car (moved from Java) -->
+            <ImageView
+                android:id="@+id/iv_car"
+                android:layout_width="240dp"
+                android:layout_height="180dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="Car"
+                android:src="@drawable/ic_splash_car" />
+        </FrameLayout>
 
         <!-- App Name -->
         <TextView
             android:id="@+id/tv_app_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="8dp"
             android:letterSpacing="0.04"
             android:text="ROAD SIDE ASSISTANCE"
             android:textColor="@color/white"
