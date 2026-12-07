@@ -116,7 +116,6 @@
                     android:id="@+id/et_edit_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_input_field"
                     android:inputType="textPersonName|textCapWords"
                     android:textColor="@color/white" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -132,7 +131,6 @@
                     android:id="@+id/et_edit_phone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_input_field"
                     android:inputType="phone"
                     android:maxLength="10"
                     android:textColor="@color/white" />

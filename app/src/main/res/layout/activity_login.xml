@@ -56,13 +56,13 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/til_email"
             style="@style/RsaInputStyle"
-            android:hint="Email Address">
+            android:hint="Email Address"
+            >
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_input_field"
                 android:inputType="textEmailAddress"
                 android:textColor="@color/white" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -80,7 +80,6 @@
                 android:id="@+id/et_password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_input_field"
                 android:inputType="textPassword"
                 android:textColor="@color/white" />
         </com.google.android.material.textfield.TextInputLayout>
