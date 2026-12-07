@@ -62,17 +62,20 @@ public class ChangePasswordActivity extends AppCompatActivity {
             finish();
             return;
         }
-
+//   ( || or operator)
         btnUpdate.setEnabled(false);
 
         // Step 1: verify the old password. Step 2: set the new one.
         AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), oldPass);
+//       EmailAuthProvider.getCredential("user@gmail.com", "Hello@123");
+
         user.reauthenticate(credential).addOnCompleteListener(this, auth -> {
+//            Authentication failed.
             if (!auth.isSuccessful()) {
                 btnUpdate.setEnabled(true);
                 tilOld.setError("Could not verify old password");
                 Toast.makeText(this, auth.getException().getMessage(), Toast.LENGTH_LONG).show();
-                return;
+                return; //Stop here. Do not change the password.
             }
             user.updatePassword(newPass).addOnCompleteListener(this, update -> {
                 btnUpdate.setEnabled(true);

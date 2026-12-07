@@ -30,12 +30,14 @@ public class ForgotPasswordActivity extends AppCompatActivity {
                 tilEmail.setError("Enter a valid email");
                 return;
             }
+
             tilEmail.setError(null);
             btnReset.setEnabled(false);
 
             FirebaseAuth.getInstance().sendPasswordResetEmail(email)
                     .addOnCompleteListener(this, task -> {
                         btnReset.setEnabled(true);
+//                        firebase successfully processes the request this block is run , user na email ma link moklay pachhi
                         if (task.isSuccessful()) {
                             Toast.makeText(this, "If this email is registered, a reset link has been sent. Check spam too.",
                                     Toast.LENGTH_LONG).show();

@@ -189,7 +189,8 @@ public class SignupActivity extends AppCompatActivity {
             return false;
         }
         if (!PASSWORD_PATTERN.matcher(password).matches()) {
-            tilPassword.setError("Use 8+ chars with uppercase, lowercase, number & symbol");
+            tilPassword.setError("Use 8+ chars with uppercase, lowercase, number &" +
+                    " symbol");
             return false;
         }
         tilPassword.setError(null);

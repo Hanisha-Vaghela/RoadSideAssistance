@@ -15,6 +15,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private TextInputLayout tilEmail, tilPassword;
     private TextInputEditText etEmail, etPassword;
+    private TextView tvForgot, tvSignup;
     private MaterialButton btnLogin;
     private FirebaseAuth auth;
 
@@ -30,8 +31,8 @@ public class LoginActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.et_email);
         etPassword = findViewById(R.id.et_password);
         btnLogin = findViewById(R.id.btn_login);
-        TextView tvForgot = findViewById(R.id.tv_forgot_password);
-        TextView tvSignup = findViewById(R.id.tv_signup_link);
+        tvForgot = findViewById(R.id.tv_forgot_password);
+        tvSignup = findViewById(R.id.tv_signup_link);
 
         btnLogin.setOnClickListener(v -> loginUser());
         tvForgot.setOnClickListener(v ->

@@ -36,15 +36,15 @@ public class SplashActivity extends AppCompatActivity {
         Animation splashAnim = AnimationUtils.loadAnimation(this, R.anim.splash_anim);
         brandingContainer.startAnimation(splashAnim);
 
-        // Subtle slide-up fade for the tagline using ViewPropertyAnimator
-        tvTagline.setAlpha(0f);
-        tvTagline.setTranslationY(20f);
-        tvTagline.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setDuration(800)
-                .setStartDelay(400)
-                .start();
+//        // Subtle slide-up fade for the tagline using ViewPropertyAnimator
+//        tvTagline.setAlpha(0f);
+//        tvTagline.setTranslationY(20f);
+//        tvTagline.animate()
+//                .alpha(1f)
+//                .translationY(0f)
+//                .setDuration(800) //milisec
+//                .setStartDelay(400)  // wait 400 mili before starting
+//                .start();
 
         // Navigate to MainActivity after delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {

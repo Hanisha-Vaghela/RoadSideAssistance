@@ -12,6 +12,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        findViewById(R.id.btn_profile).setOnClickListener(v ->
+                startActivity(new Intent(this,ProfileActivity.class)));
+
         findViewById(R.id.btn_change_password).setOnClickListener(v ->
                 startActivity(new Intent(this, ChangePasswordActivity.class)));
 

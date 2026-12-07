@@ -11,8 +11,15 @@
     tools:context=".MainActivity">
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_profile"
         android:layout_width="match_parent"
         android:layout_height="56dp"
+        android:text="MY PROFILE" />
+
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
         android:id="@+id/btn_change_password"
         android:text="CHANGE PASSWORD"/>
 
@@ -22,5 +29,6 @@
         android:id="@+id/btn_logout"
         android:layout_marginTop="16dp"
         android:text="LOG OUT"/>
+
 
 </LinearLayout>

@@ -5,9 +5,9 @@
     <!-- Fade In -->
     <alpha
         android:duration="1000"
-        android:fromAlpha="0.0"
-        android:toAlpha="1.0" />
-
+         />
+<!--
+        android:fromAlpha="0.0" android:toAlpha="1.0"-->
     <!-- Subtle Scale Up -->
     <scale
         android:duration="1000"
